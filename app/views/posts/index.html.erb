@@ -1,0 +1,28 @@
+<h1>Members Only Clubhouse</h1>
+
+<% if user_signed_in? %>
+  <p>Welcome, <%= current_user.name %>!</p>
+  <%= link_to "Create a Post", new_post_path %>
+  <%= button_to "Log Out", destroy_user_session_path, method: :delete %>
+<% else %>
+  <p>Welcome to the Clubhouse. Sign in to see who wrote each post.</p>
+  <%= link_to "Sign Up", new_user_registration_path %>
+  <%= link_to "Log In", new_user_session_path %>
+<% end %>
+
+<hr>
+
+<h2>Community Posts</h2>
+
+<% @posts.each do |post| %>
+  <article>
+    <h3><%= post.title %></h3>
+    <p><%= post.body %></p>
+
+    <% if user_signed_in? %>
+      <p>Written by: <%= post.user.name %></p>
+    <% end %>
+  </article>
+
+  <hr>
+<% end %>
